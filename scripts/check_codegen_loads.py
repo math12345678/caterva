@@ -146,14 +146,16 @@ def selftest() -> int:
     This project's rule is that a check which cannot fail is worse than no
     check, because it is trusted. That rule applies to this file.
 
-    So the failure is constructed directly: a module using `zod.iso.datetime`,
-    which is exactly what orval emitted before `override.zod.version` was
-    pinned, and exactly what threw
+    So the failure is constructed directly: a module calling a namespace that
+    no zod release has. It used to use `zod.iso.datetime`, exactly what orval
+    emitted before `override.zod.version` was pinned, which threw
 
         Cannot read properties of undefined (reading 'datetime')
 
-    when a real generated file was loaded earlier today. If the load check
-    cannot reject this, it cannot reject anything.
+    when a real generated file was loaded. zod 4 now ships `iso.datetime`, so
+    that fixture loads successfully and no longer proves anything; the
+    fixture instead calls an export that cannot exist in any version. If the
+    load check cannot reject this, it cannot reject anything.
 
     IT NEEDS THE JAVASCRIPT TOOLCHAIN, AND SAYS SO WHEN IT IS ABSENT. Without
     `npx` or an installed `zod`, the valid module cannot load either, and the
@@ -180,18 +182,19 @@ def selftest() -> int:
         broken = Path(tmp) / "broken.ts"
         broken.write_text(
             'import * as zod from "zod";\n'
-            "// zod 3.25 has no `iso` namespace; this is what orval's `auto`\n"
-            "// detection emitted, and it throws at module scope.\n"
+            "// No zod version exports this namespace, so loading this module\n"
+            "// always throws at module scope. It replaces the old\n"
+            "// `zod.iso.datetime` fixture, which became valid in zod 4.\n"
             "export const Broken = zod.object({\n"
-            "  when: (zod as any).iso.datetime({ offset: true }),\n"
+            "  when: (zod as any).definitelyNotAZodApi.datetime(),\n"
             "});\n"
         )
         ok, detail = _module_loads(broken, dict(os.environ))
         if ok:
             print(
-                "SELFTEST FAILED: the load check accepted a module that uses "
-                "`zod.iso.datetime`, which cannot work against the installed "
-                "zod. The check is not detecting load failures."
+                "SELFTEST FAILED: the load check accepted a module that calls "
+                "a non-existent zod export. The check is not detecting load "
+                "failures."
             )
             return 1
 
