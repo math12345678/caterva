@@ -62,9 +62,9 @@ catalog:
   tailwind-merge: ^3.3.1
   tailwindcss: ^4.1.14
   tsx: ^4.21.0
-  vite: ^7.3.2
+  vite: ^7.3.7
   wouter: ^3.3.5
-  zod: ^3.25.76
+  zod: ^4.6.6
   three: ^0.176.0
   '@react-three/fiber': ^9.6.1
   '@react-three/drei': ^10.1.1
@@ -98,17 +98,28 @@ overrides:
   # Patched floors for vulnerable transitive dependencies (Dependabot,
   # 2026-09-28). Each selector covers only the vulnerable range, so a
   # package on another major line is never forced across it.
-  "fast-uri@>=3.0.0 <3.1.6": "^3.1.6"
+  # Security floors updated 2026-11-30 to the versions GitHub marks as patched.
+  "fast-uri@>=3.0.0 <3.1.9": "^3.1.9"
   "js-yaml@>=4.0.0 <4.3.2": "^4.3.2"
   "js-yaml@>=3.0.0 <3.15.2": "^3.15.2"
-  "qs@<6.16.0": "^6.16.0"
+  "qs@<6.16.1": "^6.16.1"
   "browserslist@<4.28.7": "^4.28.7"
   "postcss@<8.5.23": "^8.5.23"
   "brace-expansion@>=4.0.0 <5.0.9": "^5.0.9"
   "nanoid@<3.3.18": "^3.3.18"
-  "shell-quote@<1.9.0": "^1.9.0"
+  "shell-quote@<1.11.0": "^1.11.0"
   "baseline-browser-mapping@>=2.0.0 <2.11.0": "^2.11.0"
-  "@vitest/mocker@>=2.1.0 <4.1.11": "^4.1.11"
+  "@vitest/mocker@>=2.1.0 <4.1.12": "^4.1.12"
+  "body-parser@<2.4.0": "^2.4.0"
+  "markdown-it@<14.3.3": "^14.3.3"
+  "source-map-js@<1.2.2": "^1.2.2"
+  "postcss-selector-parser@<6.1.5": "^6.1.5"
+  "proxy-addr@<2.0.8": "^2.0.8"
+  "vite@>=7.0.0 <7.3.7": "^7.3.7"
+  "@tailwindcss/vite>vite": "^7.3.7"
+  "@vitejs/plugin-react>vite": "^7.3.7"
+  "fast-copy@>=4.0.0 <4.1.0": "^4.1.0"
+  "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
 
 allowBuilds:
   esbuild: true

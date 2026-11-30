@@ -7,7 +7,7 @@ export function validate(schema: ZodSchema, target: ValidationTarget = "body") {
   return (req: Request, res: Response, next: NextFunction): void => {
     const parse = schema.safeParse(req[target]);
     if (!parse.success) {
-      const messages = (parse.error as ZodError).errors.map(
+      const messages = (parse.error as ZodError).issues.map(
         (e) => `${e.path.join(".")}: ${e.message}`,
       );
       res.status(400).json({

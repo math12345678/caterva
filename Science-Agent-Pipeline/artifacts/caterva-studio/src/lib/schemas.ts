@@ -174,7 +174,7 @@ export const ApiErrorSchema = z
     code: ErrorCodeSchema,
     message: z.string(),
     field: z.string().nullable().optional(),
-    details: z.record(z.unknown()).optional(),
+    details: z.record(z.string(), z.unknown()).optional(),
   })
   .passthrough();
 
@@ -200,9 +200,10 @@ export const CapabilitiesSchema = z
       .object({
         checked: z.boolean(),
         reachable: z.boolean().nullable(),
-        hosts: z.record(z.boolean().nullable()),
+        hosts: z.record(z.string(), z.boolean().nullable()),
         host_status: z
           .record(
+            z.string(),
             z.object({
               reachable: z.boolean().nullable(),
               checked_at: z.string().nullable(),
@@ -230,6 +231,7 @@ export const CapabilitiesSchema = z
       .object({ path: z.string(), writable: z.boolean(), runs: z.number(), reason: z.string().nullable() })
       .passthrough(),
     kinds: z.record(
+      z.string(),
       z
         .object({
           available: z.boolean(),
@@ -277,7 +279,7 @@ export const RunRecordSchema = z
     finished_at: z.string().nullable(),
     caterva_version: z.string(),
     cli: z.array(z.string()),
-    request: z.record(z.unknown()),
+    request: z.record(z.string(), z.unknown()),
     outcome: OutcomeSchema.nullable(),
     error: RunErrorSchema.nullable(),
     artifacts: z.array(
@@ -311,7 +313,7 @@ export const RunListSchema = z
 export const RunCreatedSchema = z.object({ run: RunRecordSchema }).passthrough();
 
 /** A kind's Result, checked only as a JSON object; its owner knows its shape. */
-export const ResultObjectSchema = z.record(z.unknown());
+export const ResultObjectSchema = z.record(z.string(), z.unknown());
 
 // -------------------------------------------------------------------- events
 
@@ -341,7 +343,7 @@ export const EVENT_SCHEMAS = {
 // Each line fails to compile if the schema and the contract's type differ in
 // a way that would let a checked value be the wrong shape.
 
-type Pin<T> = z.ZodType<T, z.ZodTypeDef, unknown>;
+type Pin<T> = z.ZodType<T>;
 export const PINNED = {
   citation: CitationSchema satisfies Pin<Citation>,
   provenance: ProvenanceSchema satisfies Pin<Provenance>,

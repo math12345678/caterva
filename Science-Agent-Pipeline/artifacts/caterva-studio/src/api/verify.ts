@@ -38,7 +38,7 @@ export const VerifyReportSchema = z
   .object({ ok: z.boolean(), checks: z.array(VerifyCheckSchema), ran_at: z.string() })
   .passthrough();
 
-type Pin<T> = z.ZodType<T, z.ZodTypeDef, unknown>;
+type Pin<T> = z.ZodType<T>;
 export const PINNED = {
   verifyCheck: VerifyCheckSchema satisfies Pin<VerifyCheck>,
   verifyReport: VerifyReportSchema satisfies Pin<VerifyReport>,
