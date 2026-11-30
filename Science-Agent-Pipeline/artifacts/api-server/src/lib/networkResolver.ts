@@ -199,7 +199,7 @@ export function resolveConstructedModel(
   const parsed = ConstructedModelSchema.safeParse(reply);
   if (!parsed.success) {
     logger.warn(
-      { issues: parsed.error.errors.slice(0, 5) },
+      { issues: parsed.error.issues.slice(0, 5) },
       "constructed model did not match the expected shape",
     );
     return null;

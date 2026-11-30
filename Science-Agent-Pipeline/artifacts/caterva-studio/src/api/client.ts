@@ -20,7 +20,7 @@
  * all (`network`), it answered in a shape this page does not understand
  * (`contract`), or the page has no session token (`session`).
  */
-import type { ZodType, ZodTypeDef } from "zod";
+import type { ZodType } from "zod";
 
 import { ErrorBodySchema } from "@/lib/schemas";
 
@@ -175,7 +175,7 @@ export async function apiFetch(path: string, init: RequestInit = {}): Promise<Re
 }
 
 /** Check a parsed body against its schema; a mismatch is a `contract` failure naming the first bad field. */
-export function checked<T>(path: string, body: unknown, schema: ZodType<T, ZodTypeDef, unknown>): T {
+export function checked<T>(path: string, body: unknown, schema: ZodType<T>): T {
   const parsed = schema.safeParse(body);
   if (parsed.success) return parsed.data;
   const issue = parsed.error.issues[0];
@@ -200,7 +200,7 @@ export function checked<T>(path: string, body: unknown, schema: ZodType<T, ZodTy
 export async function apiJson<T>(
   path: string,
   init: RequestInit = {},
-  schema?: ZodType<T, ZodTypeDef, unknown>,
+  schema?: ZodType<T>,
 ): Promise<T> {
   const response = await apiFetch(path, init);
   let body: unknown;
@@ -216,15 +216,15 @@ export async function apiJson<T>(
   return schema ? checked(path, body, schema) : (body as T);
 }
 
-export function apiPost<T>(path: string, body: unknown, schema?: ZodType<T, ZodTypeDef, unknown>): Promise<T> {
+export function apiPost<T>(path: string, body: unknown, schema?: ZodType<T>): Promise<T> {
   return apiJson<T>(path, { method: "POST", body: JSON.stringify(body) }, schema);
 }
 
-export function apiPut<T>(path: string, body: unknown, schema?: ZodType<T, ZodTypeDef, unknown>): Promise<T> {
+export function apiPut<T>(path: string, body: unknown, schema?: ZodType<T>): Promise<T> {
   return apiJson<T>(path, { method: "PUT", body: JSON.stringify(body) }, schema);
 }
 
-export function apiDelete<T>(path: string, schema?: ZodType<T, ZodTypeDef, unknown>): Promise<T> {
+export function apiDelete<T>(path: string, schema?: ZodType<T>): Promise<T> {
   return apiJson<T>(path, { method: "DELETE" }, schema);
 }
 

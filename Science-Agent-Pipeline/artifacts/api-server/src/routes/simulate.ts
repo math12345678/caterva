@@ -261,7 +261,7 @@ router.post(
       if (!parse.success) {
         res.status(400).json({
           error: "BAD_REQUEST",
-          message: parse.error.errors.map((e) => e.message).join("; "),
+          message: parse.error.issues.map((e) => e.message).join("; "),
         });
         return;
       }
@@ -342,7 +342,7 @@ router.post(
       if (!parse.success) {
         res.status(400).json({
           error: "BAD_REQUEST",
-          message: parse.error.errors
+          message: parse.error.issues
             .map((e) => `${e.path.join(".") || "body"}: ${e.message}`)
             .join("; "),
         });
@@ -485,7 +485,7 @@ router.post(
       if (!parse.success) {
         res.status(400).json({
           error: "BAD_REQUEST",
-          message: parse.error.errors
+          message: parse.error.issues
             .map((e) => `${e.path.join(".") || "body"}: ${e.message}`)
             .join("; "),
         });
@@ -642,7 +642,7 @@ router.post(
       if (!parse.success) {
         res.status(400).json({
           error: "BAD_REQUEST",
-          message: parse.error.errors.map((e) => e.message).join("; "),
+          message: parse.error.issues.map((e) => e.message).join("; "),
         });
         return;
       }
@@ -805,7 +805,7 @@ router.get(
       if (!params.success) {
         res.status(400).json({
           error: "BAD_REQUEST",
-          message: params.error.errors.map((e) => e.message).join("; "),
+          message: params.error.issues.map((e) => e.message).join("; "),
         });
         return;
       }
@@ -842,7 +842,7 @@ router.get(
       if (!params.success) {
         res.status(400).json({
           error: "BAD_REQUEST",
-          message: params.error.errors.map((e) => e.message).join("; "),
+          message: params.error.issues.map((e) => e.message).join("; "),
         });
         return;
       }
@@ -2016,7 +2016,7 @@ function validateParameters(
 
   const parse = schema.safeParse(parameters);
   if (!parse.success) {
-    const messages = parse.error.errors.map(
+    const messages = parse.error.issues.map(
       (e) => `parameter ${e.path.join(".")}: ${e.message}`,
     );
     throw new Error(`Invalid simulation parameters: ${messages.join("; ")}`);

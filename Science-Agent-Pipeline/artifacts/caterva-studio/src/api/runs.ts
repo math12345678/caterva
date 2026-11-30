@@ -10,7 +10,7 @@
  * never followed twice. A stream that drops before `end` reconnects with
  * `Last-Event-ID`, and the server sends only what came after it.
  */
-import type { ZodType, ZodTypeDef } from "zod";
+import type { ZodType } from "zod";
 
 import { ApiRequestError, apiDelete, apiFetch, apiJson, apiPost, checked, downloadFrom } from "./client";
 import {
@@ -145,7 +145,7 @@ export function parseEventBlock(block: string): RunEvent | null {
       "contract",
     );
   }
-  const schema: ZodType<unknown, ZodTypeDef, unknown> = EVENT_SCHEMAS[eventName];
+  const schema: ZodType<unknown> = EVENT_SCHEMAS[eventName];
   return { event: eventName, data: checked(`the ${eventName} event`, parsed, schema) } as RunEvent;
 }
 
